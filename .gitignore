@@ -1,0 +1,25 @@
+# Gradle files
+.gradle/
+build/
+/*/build/
+
+# Android Studio / IntelliJ files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local configuration
+local.properties
+
+# Log files
+*.log
+
+# Temp files
+gradle-temp/
+gradle-8.4-bin.zip
+
+# Output binaries
+*.apk
+*.aar
+*.jar
