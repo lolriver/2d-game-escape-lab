@@ -1,6 +1,6 @@
 package com.escapelab.gravityshift.cloud
 
-import android.content.Context
+import android.app.Activity
 import android.util.Log
 import com.escapelab.gravityshift.save.SaveData
 import com.escapelab.gravityshift.save.SaveManager
@@ -12,7 +12,7 @@ import com.google.android.gms.games.PlayGamesSdk
  * Uses fallback methods in non-GPGS environments.
  */
 class PlayGamesCloudSaveManager(
-    private val context: Context,
+    private val activity: Activity,
     private val saveManager: SaveManager
 ) : CloudSaveManager {
 
@@ -21,7 +21,7 @@ class PlayGamesCloudSaveManager(
 
     init {
         try {
-            PlayGamesSdk.initialize(context)
+            PlayGamesSdk.initialize(activity)
             isPlayGamesEnabled = true
         } catch (e: Exception) {
             Log.e(tag, "Failed to initialize PlayGames SDK: ${e.message}")
@@ -36,7 +36,7 @@ class PlayGamesCloudSaveManager(
             return
         }
 
-        PlayGames.getGamesSignInClient(context)
+        PlayGames.getGamesSignInClient(activity)
             .isAuthenticated()
             .addOnCompleteListener { task ->
                 val authenticated = task.isSuccessful && task.result.isAuthenticated

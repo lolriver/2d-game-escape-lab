@@ -66,7 +66,8 @@ class MissionManager(
         }
     }
 
-    private synchronized fun handleMissionProgress(missionId: String, amount: Int) {
+    @Synchronized
+    private fun handleMissionProgress(missionId: String, amount: Int) {
         val currentList = _activeMissions.value
         val mission = currentList.find { it.id == missionId } ?: return
         if (mission.isCompleted) return

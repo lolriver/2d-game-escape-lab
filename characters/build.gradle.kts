@@ -25,5 +25,6 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":save"))
     implementation(libs.androidx.core.ktx)
+    implementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit)
 }

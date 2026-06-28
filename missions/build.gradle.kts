@@ -26,5 +26,6 @@ dependencies {
     implementation(project(":save"))
     implementation(project(":events"))
     implementation(libs.androidx.core.ktx)
+    implementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit)
 }
